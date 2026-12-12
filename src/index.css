@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   body {
@@ -28,9 +29,70 @@
   animation: scanSweep 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
+@keyframes confettiPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.75) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(44px) scale(1.05) rotate(220deg);
+  }
+}
+
+.confetti-piece {
+  animation: confettiPop 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-scan-sweep {
     animation: none;
     transform: translateY(50%);
+  }
+  .confetti-piece {
+    animation: none;
+    opacity: 0;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  [data-print-hide="true"],
+  nav,
+  aside,
+  header {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-single-column {
+    display: block !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin-bottom: 12px !important;
   }
 }

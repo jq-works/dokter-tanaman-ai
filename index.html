@@ -9,13 +9,41 @@
     <meta property="og:description" content="Foto tanamanmu, tahu masalahnya dalam 10 detik." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Dokter Tanaman" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("dokter-tanaman-settings");
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme = parsed && (parsed.theme === "light" || parsed.theme === "dark" || parsed.theme === "system")
+            ? parsed.theme
+            : "system";
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = theme === "dark" || (theme === "system" && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+          var lang = parsed && (parsed.language === "en" || parsed.language === "jv" || parsed.language === "id")
+            ? parsed.language
+            : "id";
+          document.documentElement.lang = lang === "en" ? "en" : "id";
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#F3F7F4] text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+  <body class="bg-[#F3F7F4] text-slate-900 dark:bg-[#0f1412] dark:text-[#e8efe9] antialiased selection:bg-emerald-200 selection:text-emerald-950">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
