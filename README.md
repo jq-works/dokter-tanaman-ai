@@ -4,8 +4,7 @@
 
 Dokter Tanaman adalah web app pendamping perawatan tanaman harian berbasis AI Gemini. Cukup dengan satu foto, aplikasi mengenali jenis tanaman, menilai kesehatannya, dan menjelaskan masalahnya dalam bahasa sehari-hari. Setelah itu, aplikasi membantu pengguna merawat tanamannya setiap hari lewat jadwal, pengingat, dan pemantauan perkembangan.
 
-🔗 **Live App:** https://GANTI-DENGAN-LINK.run.app
-🎬 **Video Demo:** https://GANTI-DENGAN-LINK-VIDEO
+🔗 **Live App:** https://dokter-tanaman.ai.studio/
 🏆 Dibuat untuk **DevFest Surabaya 2026**
 
 ---
