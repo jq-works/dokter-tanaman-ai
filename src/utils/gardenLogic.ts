@@ -14,7 +14,6 @@ import type {
   PlantDifficulty,
   PlantRecommendation,
   PlantStatus,
-  ThemeMode,
   UserProgress,
   WeatherAdvice,
   WeatherData,
@@ -41,31 +40,31 @@ export interface AchievementDefinition {
 export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: "first_scan",
-    icon: "🌱",
+    icon: "sprout",
     title: "Langkah Pertama",
     description: "Lakukan scan tanaman pertama",
   },
   {
     id: "three_plants",
-    icon: "🪴",
+    icon: "flower",
     title: "Punya Kebun",
     description: "Simpan 3 tanaman ke Kebunku",
   },
   {
     id: "water_seven",
-    icon: "💧",
+    icon: "droplets",
     title: "Rajin Menyiram",
     description: "Centang siram sebanyak 7 kali",
   },
   {
     id: "streak_seven",
-    icon: "🔥",
+    icon: "flame",
     title: "Seminggu Setia",
     description: "Capai streak merawat 7 hari",
   },
   {
     id: "plant_healer",
-    icon: "🩺",
+    icon: "stethoscope",
     title: "Penyelamat Tanaman",
     description: "Tanaman membaik setelah periksa ulang",
   },
@@ -354,7 +353,7 @@ export function generateDailyTasks(
         plantNickname: plant.nickname,
         type: "water",
         label: dict.home.taskWater,
-        icon: "💧",
+        icon: "water",
         overdueDays: waterDoneToday ? 0 : Math.max(0, waterDiff),
         completedToday: waterDoneToday,
         skipHint:
@@ -380,7 +379,7 @@ export function generateDailyTasks(
         plantNickname: plant.nickname,
         type: "fertilize",
         label: dict.home.taskFertilize,
-        icon: "🌱",
+        icon: "fertilize",
         overdueDays: fertDoneToday ? 0 : Math.max(0, fertDiff),
         completedToday: fertDoneToday,
       });
@@ -399,7 +398,7 @@ export function generateDailyTasks(
           plantNickname: plant.nickname,
           type: "recheck",
           label: dict.home.taskRecheck,
-          icon: "🔍",
+          icon: "recheck",
           overdueDays: recheckDoneToday ? 0 : Math.max(0, recheckDiff),
           completedToday: recheckDoneToday,
         });
@@ -612,10 +611,6 @@ export function sanitizeSettings(raw: unknown): AppSettings {
     obj.language === "id" || obj.language === "en" || obj.language === "jv"
       ? obj.language
       : "id";
-  const theme: ThemeMode =
-    obj.theme === "system" || obj.theme === "light" || obj.theme === "dark"
-      ? obj.theme
-      : "system";
   const speechSpeed =
     obj.speechSpeed === "slow" || obj.speechSpeed === "normal"
       ? obj.speechSpeed
@@ -626,7 +621,7 @@ export function sanitizeSettings(raw: unknown): AppSettings {
       ? obj.reminderTime.trim()
       : "07:00";
 
-  return { language, theme, speechSpeed, reminderTime };
+  return { language, speechSpeed, reminderTime };
 }
 
 export function sanitizeProgress(raw: unknown): UserProgress {

@@ -78,12 +78,12 @@ function makePlant(overrides: Partial<GardenPlant> = {}): GardenPlant {
 }
 
 test("getGreetingByHour returns expected greetings across languages", () => {
-  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 7, 0), "id"), "Selamat pagi 🌤️");
-  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 12, 30), "id"), "Selamat siang ☀️");
-  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 16, 0), "id"), "Selamat sore 🌇");
-  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 21, 0), "id"), "Selamat malam 🌙");
-  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 7, 0), "en"), "Good morning 🌤️");
-  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 7, 0), "jv"), "Sugeng enjang 🌤️");
+  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 7, 0), "id"), "Selamat pagi");
+  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 12, 30), "id"), "Selamat siang");
+  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 16, 0), "id"), "Selamat sore");
+  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 21, 0), "id"), "Selamat malam");
+  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 7, 0), "en"), "Good morning");
+  assert.equal(getGreetingByHour(new Date(2026, 0, 1, 7, 0), "jv"), "Sugeng enjang");
 });
 
 test("generateDailyTasks flags overdue watering, fertilizing, due recheck, and rain skipHint", () => {
@@ -240,7 +240,6 @@ test("normalizers and backup parser handle learn, recommendations, and wishlist"
     wishlist,
     settings: {
       language: "en",
-      theme: "dark",
       speechSpeed: "slow",
       reminderTime: "06:30",
     },
@@ -253,7 +252,6 @@ test("normalizers and backup parser handle learn, recommendations, and wishlist"
   assert.equal(parsed.garden[0]?.notes[0]?.text, "Dipindah ke tempat lebih teduh");
   assert.equal(parsed.wishlist?.length, 1);
   assert.equal(parsed.settings.language, "en");
-  assert.equal(parsed.settings.theme, "dark");
   assert.equal(parsed.settings.speechSpeed, "slow");
   assert.equal(parsed.settings.reminderTime, "06:30");
   assert.equal(parsed.progress.totalScans, 3);

@@ -1,5 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
-import { AlertTriangle, Camera, Eye, Focus, Leaf, Sparkles, Sun, Upload, Video, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Camera,
+  Eye,
+  Focus,
+  Leaf,
+  Sparkles,
+  Stethoscope,
+  Sun,
+  Upload,
+  Video,
+  X,
+} from "lucide-react";
 import { getTranslations } from "../i18n/translations";
 import type { AppLanguage } from "../types/plant";
 import type { PreparedImage } from "../utils/imageUtils";
@@ -158,24 +170,24 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-6 backdrop-blur-sm lg:flex"
+      className="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-6 backdrop-blur-sm lg:flex"
       role="dialog"
       aria-modal="true"
       aria-labelledby="desktop-scan-modal-title"
       data-testid="desktop-scan-modal"
     >
-      <div className="w-full max-w-[960px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-7 shadow-2xl ring-1 ring-emerald-950/10 space-y-5 dark:bg-[#18201c] dark:ring-white/10">
+      <div className="w-full max-w-[960px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-7 shadow-2xl ring-1 ring-emerald-950/10 space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2
               id="desktop-scan-modal-title"
-              className="text-2xl font-extrabold text-slate-900 dark:text-[#e8efe9]"
+              className="text-2xl font-extrabold text-slate-900"
             >
               {pendingImage ? dict.scan.reviewTitle : dict.scan.guideTitle}
             </h2>
             {targetPlantNickname && (
-              <p className="mt-1 text-base font-semibold text-emerald-700 dark:text-emerald-300">
+              <p className="mt-1 text-base font-semibold text-emerald-700">
                 {dict.scan.recheckingPrefix} <strong>{targetPlantNickname}</strong>
               </p>
             )}
@@ -187,7 +199,7 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
               onClose();
             }}
             aria-label={dict.scan.back}
-            className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="flex h-12 w-12 items-center justify-center rounded-2xl text-slate-500 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <X className="h-6 w-6" aria-hidden="true" />
           </button>
@@ -212,7 +224,7 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
           /* 50/50 Side-by-Side Tinjau Foto */
           <div className="grid grid-cols-2 gap-6 items-start">
             <div className="space-y-3">
-              <div className="overflow-hidden rounded-3xl bg-slate-100 ring-1 ring-slate-200 dark:bg-black/40 dark:ring-white/10">
+              <div className="overflow-hidden rounded-3xl bg-slate-100 ring-1 ring-slate-200">
                 <img
                   src={pendingImage.previewDataUrl}
                   alt={dict.scan.reviewTitle}
@@ -224,9 +236,9 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
                 <div
                   role="status"
                   data-testid="desktop-dark-warning"
-                  className="flex items-center gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-base font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/50 dark:text-amber-100"
+                  className="flex items-center gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-base font-semibold text-amber-950"
                 >
-                  <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                  <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
                   <span>{dict.scan.darkWarning}</span>
                 </div>
               )}
@@ -236,7 +248,7 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
               <div className="space-y-3">
                 <label
                   htmlFor="desktop-complaint-input"
-                  className="block text-base font-bold text-slate-800 dark:text-slate-200"
+                  className="block text-base font-bold text-slate-800"
                 >
                   {dict.scan.complaintPlaceholder}
                 </label>
@@ -247,7 +259,7 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
                   onChange={(e) => onComplaintChange(e.target.value)}
                   maxLength={200}
                   placeholder={dict.scan.complaintPlaceholder}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100 dark:border-white/15 dark:bg-white/5 dark:text-[#e8efe9] dark:placeholder:text-slate-400"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100"
                 />
               </div>
 
@@ -257,15 +269,16 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
                   onClick={onStartAnalyze}
                   aria-label={dict.scan.startAnalyzeBtn}
                   data-testid="desktop-start-analyze"
-                  className="flex min-h-[60px] w-full items-center justify-center rounded-3xl bg-emerald-600 px-6 py-4 text-xl font-bold text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
+                  className="flex min-h-[60px] w-full items-center justify-center gap-2 rounded-3xl bg-emerald-600 px-6 py-4 text-xl font-bold text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
                 >
-                  {dict.scan.startAnalyzeBtn}
+                  <Stethoscope className="h-6 w-6 shrink-0" aria-hidden="true" />
+                  <span>{dict.scan.startAnalyzeBtn}</span>
                 </button>
                 <button
                   type="button"
                   onClick={onClearPhoto}
                   aria-label={dict.scan.changePhotoBtn}
-                  className="flex min-h-[52px] w-full items-center justify-center rounded-3xl border border-slate-200 bg-slate-50 px-5 py-3 text-base font-semibold text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-200"
+                  className="flex min-h-[52px] w-full items-center justify-center rounded-3xl border border-slate-200 bg-slate-50 px-5 py-3 text-base font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-200"
                 >
                   {dict.scan.changePhotoBtn}
                 </button>
@@ -296,7 +309,7 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
                 type="button"
                 onClick={stopWebcam}
                 aria-label={dict.scan.webcamCancelBtn}
-                className="inline-flex min-h-[54px] items-center rounded-3xl border border-slate-200 bg-slate-50 px-6 py-3 text-base font-bold text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                className="inline-flex min-h-[54px] items-center rounded-3xl border border-slate-200 bg-slate-50 px-6 py-3 text-base font-bold text-slate-700 hover:bg-slate-100"
               >
                 {dict.scan.webcamCancelBtn}
               </button>
@@ -330,17 +343,17 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
                 data-testid="desktop-dropzone"
                 className={`flex min-h-[290px] cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed p-8 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300 ${
                   isDragging
-                    ? "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50"
-                    : "border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50/80 dark:border-emerald-800 dark:bg-white/5 dark:hover:bg-white/10"
+                    ? "border-emerald-500 bg-emerald-50/90"
+                    : "border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50/80"
                 }`}
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">
+                <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-100 text-emerald-700">
                   <Upload className="h-8 w-8" aria-hidden="true" />
                 </div>
-                <p className="mt-4 text-lg font-bold text-slate-900 dark:text-[#e8efe9]">
+                <p className="mt-4 text-lg font-bold text-slate-900">
                   {dict.scan.dropzoneText}
                 </p>
-                <p className="mt-1.5 text-sm font-medium text-slate-600 dark:text-slate-400">
+                <p className="mt-1.5 text-sm font-medium text-slate-600">
                   {dict.scan.dropzoneSubtext}
                 </p>
               </div>
@@ -350,7 +363,7 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
                   type="button"
                   onClick={() => void handleOpenWebcam()}
                   aria-label={dict.scan.webcamBtn}
-                  className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-3 text-base font-bold text-emerald-900 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-3 text-base font-bold text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   <Video className="h-5 w-5" aria-hidden="true" />
                   <span>{dict.scan.webcamBtn}</span>
@@ -358,7 +371,7 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
               )}
 
               {webcamError && (
-                <p className="text-sm font-semibold text-rose-700 dark:text-rose-400" role="alert">
+                <p className="text-sm font-semibold text-rose-700" role="alert">
                   {webcamError}
                 </p>
               )}
@@ -366,21 +379,21 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
 
             {/* 3 Tips & Good Example */}
             <div className="col-span-5 space-y-4">
-              <div className="rounded-3xl bg-slate-50 p-5 space-y-3 dark:bg-white/5">
-                <p className="text-base font-bold text-slate-900 dark:text-[#e8efe9]">
+              <div className="rounded-3xl bg-slate-50 p-5 space-y-3">
+                <p className="text-base font-bold text-slate-900">
                   {dict.scan.guideSubtitle}
                 </p>
                 <ul className="space-y-2.5">
-                  <li className="flex items-center gap-3 text-base font-medium text-slate-800 dark:text-slate-100">
-                    <Focus className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <li className="flex items-center gap-3 text-base font-medium text-slate-800">
+                    <Focus className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                     <span>{dict.scan.tipClose}</span>
                   </li>
-                  <li className="flex items-center gap-3 text-base font-medium text-slate-800 dark:text-slate-100">
-                    <Sun className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <li className="flex items-center gap-3 text-base font-medium text-slate-800">
+                    <Sun className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                     <span>{dict.scan.tipBright}</span>
                   </li>
-                  <li className="flex items-center gap-3 text-base font-medium text-slate-800 dark:text-slate-100">
-                    <Sparkles className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <li className="flex items-center gap-3 text-base font-medium text-slate-800">
+                    <Sparkles className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                     <span>{dict.scan.tipSingle}</span>
                   </li>
                 </ul>
@@ -389,7 +402,7 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
                   type="button"
                   onClick={() => setShowExamples((v) => !v)}
                   aria-expanded={showExamples}
-                  className="inline-flex min-h-[44px] items-center gap-2 text-base font-bold text-emerald-700 hover:underline dark:text-emerald-300"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-base font-bold text-emerald-700 hover:underline"
                 >
                   <Eye className="h-4 w-4" aria-hidden="true" />
                   <span>{dict.scan.exampleLink}</span>
@@ -398,20 +411,20 @@ export const DesktopScanModal: React.FC<DesktopScanModalProps> = ({
 
               {showExamples && (
                 <div className="grid grid-cols-1 gap-2.5">
-                  <div className="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-3.5 text-sm dark:border-emerald-800 dark:bg-emerald-950/40">
-                    <p className="font-bold text-emerald-950 dark:text-emerald-100 flex items-center gap-2">
+                  <div className="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-3.5 text-sm">
+                    <p className="font-bold text-emerald-950 flex items-center gap-2">
                       <Leaf className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                       {dict.scan.exampleGoodTitle}
                     </p>
-                    <p className="mt-1 text-emerald-900 dark:text-emerald-200">
+                    <p className="mt-1 text-emerald-900">
                       {dict.scan.exampleGoodDesc}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-rose-300 bg-rose-50/70 p-3.5 text-sm dark:border-rose-800/70 dark:bg-rose-950/30">
-                    <p className="font-bold text-rose-950 dark:text-rose-200">
+                  <div className="rounded-2xl border border-rose-300 bg-rose-50/70 p-3.5 text-sm">
+                    <p className="font-bold text-rose-950">
                       {dict.scan.exampleBadTitle}
                     </p>
-                    <p className="mt-1 text-rose-900 dark:text-rose-300">
+                    <p className="mt-1 text-rose-900">
                       {dict.scan.exampleBadDesc}
                     </p>
                   </div>

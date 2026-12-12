@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Leaf, Moon, Sun } from "lucide-react";
+import { Leaf } from "lucide-react";
 import { AnalyzingScreen } from "./components/AnalyzingScreen";
+import { AchievementGlyph } from "./components/AppIcons";
 import { BottomNav } from "./components/BottomNav";
 import { DesktopScanModal } from "./components/DesktopScanModal";
 import { DesktopSidebar } from "./components/DesktopSidebar";
@@ -11,11 +12,7 @@ import { HomeTab } from "./components/HomeTab";
 import { LearnDetailScreen } from "./components/LearnDetailScreen";
 import { LearnTab } from "./components/LearnTab";
 import { PlantDetailScreen } from "./components/PlantDetailScreen";
-import {
-  ResultScreen,
-  ResultStickyBar,
-  type SpeakingSection,
-} from "./components/ResultScreen";
+import { ResultScreen, type SpeakingSection } from "./components/ResultScreen";
 import { SaveToGardenSheet } from "./components/SaveToGardenSheet";
 import { ScanGuideScreen, ScanReviewScreen } from "./components/ScanFlowScreens";
 import { SettingsTab } from "./components/SettingsTab";
@@ -201,11 +198,6 @@ export default function App() {
   const [settings, setSettings] = useState(() => loadSettings());
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
 
-  const [systemDark, setSystemDark] = useState<boolean>(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return false;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
-
   const pwa = usePWAInstall();
   const [pwaDismissed, setPwaDismissed] = useState<boolean>(() =>
     loadPwaBannerDismissed()
@@ -248,7 +240,7 @@ export default function App() {
     null
   );
 
-  // Result shared bar/panel states (speech, reminder, share)
+  // Result action states (speech, reminder, share)
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [speakingSection, setSpeakingSection] = useState<SpeakingSection>(null);
   const [speechNotice, setSpeechNotice] = useState("");
@@ -269,28 +261,12 @@ export default function App() {
   const dict = getTranslations(lang);
   const localizedProblems = useMemo(() => getCommonProblems(lang), [lang]);
 
-  // Ensure root font-size is untouched (no font-size setting per BAGIAN 6)
+  // Enforce light mode & root html lang attribute
   useEffect(() => {
     document.documentElement.style.fontSize = "";
-  }, []);
-
-  // Listen to OS color-scheme changes
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  const resolvedDark =
-    settings.theme === "dark" || (settings.theme === "system" && systemDark);
-
-  // Sync `.dark` class and `<html lang>` attribute
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", resolvedDark);
+    document.documentElement.classList.remove("dark");
     document.documentElement.lang = lang === "en" ? "en" : "id";
-  }, [lang, resolvedDark]);
+  }, [lang]);
 
   // Stop speech cleanly on unmount or diagnosis change
   const stopSpeech = useCallback(() => {
@@ -302,7 +278,7 @@ export default function App() {
     setSpeakingSection(null);
   }, []);
 
-  // Refresh stale weather silently ONLY if user previously saved a location (never auto-call geolocation)
+  // Refresh stale weather silently ONLY if user previously saved a location
   useEffect(() => {
     if (weather) return;
     const savedLoc = loadLastWeatherLocation();
@@ -1167,12 +1143,6 @@ export default function App() {
     navigate({ type: "tab", tab: "kebunku" });
   };
 
-  const handleToggleThemeQuick = () => {
-    const nextTheme = resolvedDark ? "light" : "dark";
-    const saved = saveSettings({ ...settings, theme: nextTheme });
-    setSettings(saved);
-  };
-
   const handleChangeLanguage = (nextLang: AppLanguage) => {
     const saved = saveSettings({ ...settings, language: nextLang });
     setSettings(saved);
@@ -1207,7 +1177,6 @@ export default function App() {
     setPwaDismissed(false);
     const resetSettings = saveSettings({
       language: settings.language,
-      theme: settings.theme,
       speechSpeed: "normal",
       reminderTime: "07:00",
     });
@@ -1327,10 +1296,14 @@ export default function App() {
       ? "pelajari"
       : "beranda";
 
-  const showBottomNav =
-    viewMode.type === "tab" ||
-    viewMode.type === "plant_detail" ||
-    viewMode.type === "learn_detail";
+  const isScanView =
+    viewMode.type === "scan_guide" ||
+    viewMode.type === "scan_review" ||
+    viewMode.type === "analyzing" ||
+    viewMode.type === "result" ||
+    viewMode.type === "error";
+
+  const bottomNavActiveTab: AppTab | null = isScanView ? null : activeTab;
 
   const activeTargetPlant = useMemo(() => {
     const targetId = desktopScanOpen
@@ -1360,12 +1333,10 @@ export default function App() {
     : undefined;
 
   return (
-    <div className="min-h-screen bg-[#F3F7F4] text-slate-900 transition-colors duration-200 dark:bg-[#0f1412] dark:text-[#e8efe9]">
-      {/* Fixed 240px Left Sidebar on Desktop >= 1024px */}
+    <div className="min-h-screen bg-[#F4F7F5] text-slate-900">
+      {/* Fixed Left Sidebar on Desktop >= 1024px */}
       <DesktopSidebar
         lang={lang}
-        theme={settings.theme}
-        resolvedDark={resolvedDark}
         activeTab={activeTab}
         streak={streak}
         onSelectTab={(tab) => {
@@ -1373,48 +1344,33 @@ export default function App() {
           navigate({ type: "tab", tab });
         }}
         onStartScan={() => handleStartScan()}
-        onToggleTheme={handleToggleThemeQuick}
         onChangeLanguage={handleChangeLanguage}
       />
 
-      <div className="lg:pl-60">
+      <div className="lg:pl-64">
         <div className="mx-auto flex min-h-screen w-full max-w-[480px] flex-col md:max-w-[720px] lg:max-w-[1200px]">
           {/* Mobile / Tablet Top Header (hidden on Desktop >= 1024px) */}
           <header
             data-print-hide="true"
-            className="flex items-center justify-between gap-2 border-b border-emerald-950/5 bg-white/85 px-4 py-2.5 backdrop-blur-sm lg:hidden dark:border-white/10 dark:bg-[#141b18]/90"
+            className="flex items-center justify-between gap-2 border-b border-emerald-950/8 bg-white/90 px-4 py-2.5 backdrop-blur-sm lg:hidden"
           >
             <button
               type="button"
               onClick={() => navigate({ type: "tab", tab: "beranda" })}
               aria-label={dict.brandName}
-              className="flex min-h-[44px] min-w-0 items-center gap-2 rounded-2xl pr-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-2xl pr-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
                 <Leaf className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="truncate text-base font-extrabold tracking-tight text-emerald-950 sm:text-lg dark:text-[#e8efe9]">
+              <span className="truncate text-base font-extrabold tracking-tight text-emerald-950 sm:text-lg">
                 {dict.brandName}
               </span>
             </button>
 
             <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleToggleThemeQuick}
-                aria-label={dict.settings.themeLabel}
-                data-testid="mobile-theme-toggle"
-                className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-amber-300"
-              >
-                {resolvedDark ? (
-                  <Sun className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Moon className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-
               <div
-                className="flex items-center rounded-2xl border border-emerald-200 bg-emerald-50/70 p-0.5 dark:border-emerald-800/70 dark:bg-emerald-950/40"
+                className="flex items-center rounded-2xl border border-emerald-200 bg-emerald-50/70 p-0.5"
                 role="group"
                 aria-label={dict.settings.languageLabel}
                 data-testid="mobile-language-switcher"
@@ -1430,8 +1386,8 @@ export default function App() {
                       aria-pressed={active}
                       className={`min-h-[36px] min-w-[34px] rounded-xl px-1.5 text-xs font-extrabold transition-colors ${
                         active
-                          ? "bg-emerald-600 text-white"
-                          : "text-emerald-900 dark:text-emerald-200"
+                          ? "bg-emerald-600 text-white shadow-xs"
+                          : "text-emerald-900 hover:bg-white/70"
                       }`}
                     >
                       {opt.short}
@@ -1454,8 +1410,11 @@ export default function App() {
                 data-print-hide="true"
                 className="mx-4 mt-3 flex items-center gap-3 rounded-2xl bg-emerald-700 px-4 py-3 text-white shadow-lg lg:fixed lg:bottom-6 lg:right-6 lg:z-50 lg:mx-0 lg:mt-0 lg:w-80"
               >
-                <span className="text-2xl shrink-0" aria-hidden="true">
-                  {unlockedBadgeDef.icon}
+                <span
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white"
+                  aria-hidden="true"
+                >
+                  <AchievementGlyph id={unlockedBadgeDef.id} className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold uppercase tracking-wide text-emerald-100">
@@ -1469,16 +1428,8 @@ export default function App() {
             )}
           </AnimatePresence>
 
-          {/* Main Screen Container */}
-          <main
-            className={`flex-1 px-4 pt-4 lg:px-8 lg:pt-8 ${
-              showBottomNav
-                ? "pb-28 lg:pb-10"
-                : viewMode.type === "result"
-                ? "pb-6 lg:pb-10"
-                : "pb-8"
-            }`}
-          >
+          {/* Main Screen Container (always keeps clearance for persistent mobile BottomNav) */}
+          <main className="flex-1 px-4 pt-4 pb-28 lg:px-8 lg:pt-8 lg:pb-10">
             <AnimatePresence mode="wait">
               {viewMode.type === "tab" && viewMode.tab === "beranda" && (
                 <motion.div
@@ -1799,35 +1750,14 @@ export default function App() {
         </div>
       </div>
 
-      {/* Bottom Navigation (Mobile & Tablet only, hidden on Desktop & Scan/Result/Error) */}
-      {showBottomNav && (
-        <BottomNav
-          lang={lang}
-          activeTab={activeTab}
-          onSelectTab={(tab) => navigate({ type: "tab", tab })}
-          onStartScan={() => handleStartScan()}
-        />
-      )}
-
-      {/* Sticky Result Action Bar (Mobile & Tablet only) */}
-      {viewMode.type === "result" && activeDiagnosis && (
-        <ResultStickyBar
-          lang={lang}
-          diagnosis={activeDiagnosis}
-          savedPlantId={savedPlantId}
-          isSpeaking={isSpeaking}
-          shareFeedback={shareFeedback}
-          reminderSaved={reminderSaved}
-          onToggleSpeech={handleToggleSpeech}
-          onDownloadReminder={handleDownloadReminder}
-          onShareText={() => void handleShareText()}
-          onOpenSaveSheet={() => setShowSaveSheet(true)}
-          onOpenGardenPlant={(id) =>
-            navigate({ type: "plant_detail", plantId: id })
-          }
-          onBackHome={() => navigate({ type: "tab", tab: "beranda" })}
-        />
-      )}
+      {/* Persistent Bottom Navigation (always visible on Mobile & Tablet on every route) */}
+      <BottomNav
+        lang={lang}
+        activeTab={bottomNavActiveTab}
+        isScanActive={isScanView}
+        onSelectTab={(tab) => navigate({ type: "tab", tab })}
+        onStartScan={() => handleStartScan()}
+      />
 
       {/* Desktop Scan Modal (960px) */}
       <DesktopScanModal

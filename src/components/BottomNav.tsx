@@ -5,7 +5,8 @@ import type { AppLanguage, AppTab } from "../types/plant";
 
 interface BottomNavProps {
   lang: AppLanguage;
-  activeTab: AppTab;
+  activeTab: AppTab | null;
+  isScanActive?: boolean;
   onSelectTab: (tab: AppTab) => void;
   onStartScan: () => void;
 }
@@ -13,16 +14,17 @@ interface BottomNavProps {
 export const BottomNav: React.FC<BottomNavProps> = ({
   lang,
   activeTab,
+  isScanActive = false,
   onSelectTab,
   onStartScan,
 }) => {
   const dict = getTranslations(lang);
 
   const navBtnClass = (tab: AppTab) =>
-    `flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+    `relative flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
       activeTab === tab
-        ? "text-emerald-700 font-bold dark:text-emerald-400"
-        : "text-slate-500 font-medium hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+        ? "bg-emerald-50/90 text-emerald-700 font-bold"
+        : "text-slate-500 font-medium hover:bg-slate-50 hover:text-slate-900"
     }`;
 
   return (
@@ -30,9 +32,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({
       aria-label={dict.brandName}
       data-testid="bottom-nav"
       data-print-hide="true"
-      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[720px] -translate-x-1/2 border-t border-slate-200 bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.06)] backdrop-blur-md lg:hidden dark:border-white/10 dark:bg-[#18201c]/95"
+      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[720px] -translate-x-1/2 border-t border-emerald-950/10 bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(6,78,59,0.08)] backdrop-blur-md lg:hidden"
     >
-      <div className="grid grid-cols-5 items-end">
+      <div className="grid grid-cols-5 items-end gap-1">
         <button
           type="button"
           onClick={() => onSelectTab("beranda")}
@@ -65,12 +67,23 @@ export const BottomNav: React.FC<BottomNavProps> = ({
             type="button"
             onClick={onStartScan}
             aria-label={dict.nav.scanDesktopCta}
+            aria-current={isScanActive ? "page" : undefined}
             data-testid="nav-scan-button"
-            className="-mt-5 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 ring-4 ring-white transition-transform duration-150 hover:bg-emerald-700 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300 dark:ring-[#18201c]"
+            className={`-mt-5 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg ring-4 ring-white transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300 ${
+              isScanActive
+                ? "bg-emerald-700 shadow-emerald-700/35 ring-emerald-100"
+                : "bg-emerald-600 shadow-emerald-600/30 hover:bg-emerald-700"
+            }`}
           >
             <Camera className="h-6 w-6" aria-hidden="true" />
           </button>
-          <span className="mt-0.5 text-[11px] font-semibold text-emerald-700 whitespace-nowrap dark:text-emerald-400">
+          <span
+            className={`mt-0.5 text-[11px] whitespace-nowrap ${
+              isScanActive
+                ? "font-bold text-emerald-800"
+                : "font-semibold text-emerald-700"
+            }`}
+          >
             {dict.nav.scan}
           </span>
         </div>

@@ -1,5 +1,15 @@
 import React, { useMemo, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, Mic, MicOff, Send } from "lucide-react";
+import {
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+  Droplets,
+  MessageCircle,
+  Mic,
+  MicOff,
+  Send,
+  Sparkles,
+} from "lucide-react";
 import { getSpeechLocale, getTranslations } from "../i18n/translations";
 import {
   askPlantDoctor,
@@ -13,6 +23,7 @@ import type {
   PlantRecommendation,
   WishlistPlant,
 } from "../types/plant";
+import { ProblemGlyph, RecipeGlyph } from "./AppIcons";
 
 interface LearnTabProps {
   lang: AppLanguage;
@@ -49,11 +60,11 @@ function getSpeechRecognitionCtor():
 function getDifficultyBadgeClass(difficulty: PlantDifficulty): string {
   switch (difficulty) {
     case "Mudah":
-      return "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200";
+      return "bg-emerald-100 text-emerald-900";
     case "Sedang":
-      return "bg-amber-100 text-amber-950 dark:bg-amber-950/60 dark:text-amber-200";
+      return "bg-amber-100 text-amber-950";
     case "Sulit":
-      return "bg-rose-100 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200";
+      return "bg-rose-100 text-rose-900";
   }
 }
 
@@ -176,10 +187,10 @@ export const LearnTab: React.FC<LearnTabProps> = ({
   return (
     <div className="space-y-6" data-testid="learn-tab">
       <header className="px-1 pt-1">
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-[#e8efe9]">
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
           {dict.learn.title}
         </h1>
-        <p className="mt-1 text-base text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-base text-slate-600">
           {dict.learn.subtitle}
         </p>
       </header>
@@ -189,14 +200,15 @@ export const LearnTab: React.FC<LearnTabProps> = ({
         <div className="lg:col-span-5 lg:order-2 lg:sticky lg:top-6">
           <section
             aria-labelledby="general-chat-heading"
-            className="flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-emerald-950/5 space-y-4 lg:max-h-[calc(100vh-3.5rem)] dark:bg-[#18201c] dark:ring-white/10"
+            className="flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-emerald-950/8 space-y-4 lg:max-h-[calc(100vh-3.5rem)]"
             data-testid="general-chat-section"
           >
             <h2
               id="general-chat-heading"
-              className="text-xl font-bold text-slate-900 dark:text-[#e8efe9]"
+              className="flex items-center gap-2 text-xl font-bold text-slate-900"
             >
-              {dict.learn.chatTitle}
+              <MessageCircle className="h-5 w-5 text-emerald-700" aria-hidden="true" />
+              <span>{dict.learn.chatTitle}</span>
             </h2>
 
             <div className="flex flex-wrap gap-2">
@@ -207,7 +219,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                   disabled={isAsking}
                   aria-label={chip}
                   onClick={() => void handleSendQuestion(chip)}
-                  className="min-h-[44px] rounded-2xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2 text-left text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-100 disabled:opacity-50 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="min-h-[44px] rounded-2xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2 text-left text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-100 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   {chip}
                 </button>
@@ -223,7 +235,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                       className={`rounded-2xl px-4 py-3 text-base leading-relaxed ${
                         msg.role === "user"
                           ? "ml-6 bg-emerald-600 text-white"
-                          : "mr-4 bg-slate-100 text-slate-900 dark:bg-white/10 dark:text-slate-100"
+                          : "mr-4 bg-slate-100 text-slate-900"
                       }`}
                     >
                       {msg.text}
@@ -234,17 +246,17 @@ export const LearnTab: React.FC<LearnTabProps> = ({
 
               {isAsking && (
                 <div
-                  className="mr-6 rounded-2xl bg-slate-100 p-4 space-y-2 dark:bg-white/10"
+                  className="mr-6 rounded-2xl bg-slate-100 p-4 space-y-2"
                   data-testid="chat-skeleton"
                   aria-busy="true"
                 >
-                  <div className="h-4 w-5/6 animate-pulse rounded bg-slate-300 dark:bg-white/20" />
-                  <div className="h-4 w-2/3 animate-pulse rounded bg-slate-300 dark:bg-white/20" />
+                  <div className="h-4 w-5/6 animate-pulse rounded bg-slate-300" />
+                  <div className="h-4 w-2/3 animate-pulse rounded bg-slate-300" />
                 </div>
               )}
 
               {chatError && (
-                <p className="text-base font-semibold text-rose-700 dark:text-rose-400" role="alert">
+                <p className="text-base font-semibold text-rose-700" role="alert">
                   {chatError}
                 </p>
               )}
@@ -268,7 +280,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                 onChange={(e) => setQuestionInput(e.target.value)}
                 maxLength={250}
                 placeholder={dict.learn.chatPlaceholder}
-                className="min-h-[50px] min-w-0 flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100 dark:border-white/15 dark:bg-white/5 dark:text-[#e8efe9] dark:placeholder:text-slate-400"
+                className="min-h-[50px] min-w-0 flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100"
               />
 
               {speechSupported && (
@@ -281,7 +293,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                   className={`inline-flex min-h-[50px] min-w-[50px] shrink-0 items-center justify-center rounded-2xl border transition-colors focus-visible:outline-none focus-visible:ring-4 ${
                     isListening
                       ? "border-rose-500 bg-rose-600 text-white focus-visible:ring-rose-200"
-                      : "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200 focus-visible:ring-emerald-200"
+                      : "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 focus-visible:ring-emerald-200"
                   }`}
                 >
                   {isListening ? (
@@ -296,7 +308,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                 type="submit"
                 disabled={isAsking || !questionInput.trim()}
                 aria-label={dict.result.chatSendLabel}
-                className="inline-flex min-h-[50px] min-w-[52px] shrink-0 items-center justify-center rounded-2xl bg-emerald-600 px-3.5 text-white transition-colors hover:bg-emerald-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
+                className="inline-flex min-h-[50px] min-w-[52px] shrink-0 items-center justify-center rounded-2xl bg-emerald-600 px-3.5 text-white transition-colors hover:bg-emerald-700 disabled:bg-slate-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
               >
                 <Send className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -306,11 +318,11 @@ export const LearnTab: React.FC<LearnTabProps> = ({
 
         {/* Left Column on Desktop (Problems, Kitchen Recipes, Plant Recommender) */}
         <div className="space-y-7 lg:col-span-7 lg:order-1">
-          {/* b) Masalah Umum Tanaman (8 cards: 2 col mobile, 4 col tablet/desktop) */}
+          {/* b) Masalah Umum Tanaman */}
           <section aria-labelledby="common-problems-heading" className="space-y-3">
             <h2
               id="common-problems-heading"
-              className="px-1 text-xl font-bold text-slate-900 dark:text-[#e8efe9]"
+              className="px-1 text-xl font-bold text-slate-900"
             >
               {dict.learn.problemsTitle}
             </h2>
@@ -324,16 +336,19 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                   type="button"
                   onClick={() => onOpenProblem(problem.id)}
                   aria-label={problem.title}
-                  className="flex min-h-[92px] flex-col items-start justify-center rounded-3xl bg-white p-4 text-left shadow-sm ring-1 ring-slate-200/80 transition-all hover:ring-emerald-300 hover:shadow-md active:scale-[0.98] dark:bg-[#18201c] dark:ring-white/10 dark:hover:ring-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
+                  className="flex min-h-[104px] flex-col items-start justify-center rounded-3xl bg-white p-4 text-left shadow-sm ring-1 ring-emerald-950/8 transition-all hover:ring-emerald-300 hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
                 >
-                  <span className="text-2xl" aria-hidden="true">
-                    {problem.emoji}
+                  <span
+                    className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"
+                    aria-hidden="true"
+                  >
+                    <ProblemGlyph problemId={problem.id} className="h-5 w-5" />
                   </span>
-                  <span className="mt-1.5 text-base font-bold text-slate-900 leading-snug dark:text-[#e8efe9]">
+                  <span className="mt-2.5 text-base font-bold text-slate-900 leading-snug">
                     {problem.title}
                   </span>
                   {problem.subtitle && (
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                    <span className="text-xs text-slate-500">
                       {problem.subtitle}
                     </span>
                   )}
@@ -346,7 +361,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
           <section aria-labelledby="kitchen-recipes-heading" className="space-y-3">
             <h2
               id="kitchen-recipes-heading"
-              className="px-1 text-xl font-bold text-slate-900 dark:text-[#e8efe9]"
+              className="px-1 text-xl font-bold text-slate-900"
             >
               {dict.learn.recipesTitle}
             </h2>
@@ -359,31 +374,34 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                 return (
                   <article
                     key={recipe.id}
-                    className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200/80 dark:bg-[#18201c] dark:ring-white/10"
+                    className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-emerald-950/8"
                   >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-label={recipe.title}
                       onClick={() => setOpenRecipeId(isOpen ? null : recipe.id)}
-                      className="flex w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-emerald-50/40 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
+                      className="flex w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-emerald-50/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
                     >
                       <div className="flex items-start gap-3 min-w-0">
-                        <span className="text-2xl shrink-0" aria-hidden="true">
-                          {recipe.emoji}
+                        <span
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"
+                          aria-hidden="true"
+                        >
+                          <RecipeGlyph recipeId={recipe.id} className="h-5 w-5" />
                         </span>
                         <div className="min-w-0">
-                          <h3 className="text-base font-bold text-slate-900 dark:text-[#e8efe9]">
+                          <h3 className="text-base font-bold text-slate-900">
                             {recipe.title}
                           </h3>
-                          <p className="text-sm font-medium text-emerald-800 dark:text-emerald-300">
+                          <p className="text-sm font-medium text-emerald-800">
                             {recipe.target}
                           </p>
                         </div>
                       </div>
                       {isOpen ? (
                         <ChevronUp
-                          className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300"
+                          className="h-5 w-5 shrink-0 text-emerald-700"
                           aria-hidden="true"
                         />
                       ) : (
@@ -392,33 +410,39 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                     </button>
 
                     {isOpen && (
-                      <div className="border-t border-slate-100 bg-slate-50/60 px-4 py-4 space-y-3 text-sm text-slate-800 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">
+                      <div className="border-t border-slate-100 bg-slate-50/60 px-4 py-4 space-y-3 text-sm text-slate-800">
                         <div>
-                          <p className="font-bold text-slate-900 dark:text-white">
+                          <p className="font-bold text-slate-900">
                             {dict.learn.ingredientsLabel}
                           </p>
                           <ul className="mt-1 space-y-1">
                             {recipe.ingredients.map((ing, i) => (
-                              <li key={i}>• {ing}</li>
+                              <li key={i} className="flex items-start gap-2">
+                                <span
+                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+                                  aria-hidden="true"
+                                />
+                                <span>{ing}</span>
+                              </li>
                             ))}
                           </ul>
                         </div>
 
                         <p>
-                          <strong className="text-slate-900 dark:text-white">
+                          <strong className="text-slate-900">
                             {dict.learn.dosageLabel}
                           </strong>{" "}
                           {recipe.dosage}
                         </p>
 
                         <div>
-                          <p className="font-bold text-slate-900 dark:text-white">
+                          <p className="font-bold text-slate-900">
                             {dict.learn.stepsLabel}
                           </p>
                           <ol className="mt-1 space-y-1">
                             {recipe.steps.map((st, i) => (
                               <li key={i}>
-                                <strong className="text-emerald-800 dark:text-emerald-300">
+                                <strong className="text-emerald-800">
                                   {i + 1}.
                                 </strong>{" "}
                                 {st}
@@ -428,14 +452,18 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                         </div>
 
                         <p>
-                          <strong className="text-slate-900 dark:text-white">
+                          <strong className="text-slate-900">
                             {dict.learn.usageLabel}
                           </strong>{" "}
                           {recipe.usage}
                         </p>
 
-                        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-100">
-                          ⚠️ {recipe.safetyNote}
+                        <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-950">
+                          <AlertTriangle
+                            className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                            aria-hidden="true"
+                          />
+                          <span>{recipe.safetyNote}</span>
                         </div>
                       </div>
                     )}
@@ -448,24 +476,25 @@ export const LearnTab: React.FC<LearnTabProps> = ({
           {/* d) Cari Tanaman yang Cocok untukku */}
           <section
             aria-labelledby="recommend-heading"
-            className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-emerald-950/5 space-y-4 dark:bg-[#18201c] dark:ring-white/10"
+            className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-emerald-950/8 space-y-4"
             data-testid="recommend-section"
           >
             <div>
               <h2
                 id="recommend-heading"
-                className="text-xl font-bold text-slate-900 dark:text-[#e8efe9]"
+                className="flex items-center gap-2 text-xl font-bold text-slate-900"
               >
-                {dict.learn.recommendTitle}
+                <Sparkles className="h-5 w-5 text-emerald-700" aria-hidden="true" />
+                <span>{dict.learn.recommendTitle}</span>
               </h2>
-              <p className="mt-1 text-base text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-base text-slate-600">
                 {dict.learn.recommendSubtitle}
               </p>
             </div>
 
             <form onSubmit={handleFindRecommendations} className="space-y-4">
               <div className="space-y-2">
-                <p className="text-base font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-base font-bold text-slate-800">
                   {dict.learn.q1Label}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -481,7 +510,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                         className={`min-h-[44px] rounded-2xl border px-3.5 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                           active
                             ? "border-emerald-600 bg-emerald-600 text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-emerald-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                            : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-emerald-50"
                         }`}
                       >
                         {opt.label}
@@ -492,7 +521,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
               </div>
 
               <div className="space-y-2">
-                <p className="text-base font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-base font-bold text-slate-800">
                   {dict.learn.q2Label}
                 </p>
                 <div className="grid grid-cols-3 gap-2">
@@ -508,7 +537,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                         className={`min-h-[44px] rounded-2xl border px-3 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                           active
                             ? "border-emerald-600 bg-emerald-600 text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-emerald-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                            : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-emerald-50"
                         }`}
                       >
                         {opt.label}
@@ -519,7 +548,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
               </div>
 
               <div className="space-y-2">
-                <p className="text-base font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-base font-bold text-slate-800">
                   {dict.learn.q3Label}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -535,7 +564,7 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                         className={`min-h-[44px] rounded-2xl border px-3 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                           active
                             ? "border-emerald-600 bg-emerald-600 text-white"
-                            : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-emerald-50 dark:border-white/15 dark:bg-white/5 dark:text-slate-200"
+                            : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-emerald-50"
                         }`}
                       >
                         {opt.label}
@@ -561,18 +590,18 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                 {[1, 2].map((i) => (
                   <div
                     key={i}
-                    className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 dark:border-white/10 dark:bg-white/5"
+                    className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5"
                   >
-                    <div className="h-5 w-1/2 animate-pulse rounded bg-slate-200 dark:bg-white/10" />
-                    <div className="h-4 w-full animate-pulse rounded bg-slate-200 dark:bg-white/10" />
-                    <div className="h-4 w-3/4 animate-pulse rounded bg-slate-200 dark:bg-white/10" />
+                    <div className="h-5 w-1/2 animate-pulse rounded bg-slate-200" />
+                    <div className="h-4 w-full animate-pulse rounded bg-slate-200" />
+                    <div className="h-4 w-3/4 animate-pulse rounded bg-slate-200" />
                   </div>
                 ))}
               </div>
             )}
 
             {recommendError && (
-              <p className="text-base font-semibold text-rose-700 dark:text-rose-400" role="alert">
+              <p className="text-base font-semibold text-rose-700" role="alert">
                 {recommendError}
               </p>
             )}
@@ -587,16 +616,16 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                   return (
                     <article
                       key={`${rec.name}-${idx}`}
-                      className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/30"
+                      className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2.5"
                     >
                       <div className="space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <h3 className="text-lg font-extrabold text-slate-900 dark:text-[#e8efe9]">
+                            <h3 className="text-lg font-extrabold text-slate-900">
                               {rec.name}
                             </h3>
                             {rec.latinName && (
-                              <p className="font-latin text-sm italic text-slate-500 dark:text-slate-400">
+                              <p className="font-latin text-sm italic text-slate-500">
                                 {rec.latinName}
                               </p>
                             )}
@@ -610,11 +639,12 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                           </span>
                         </div>
 
-                        <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                        <p className="text-base leading-relaxed text-slate-700">
                           {rec.reason}
                         </p>
-                        <p className="text-sm font-medium text-emerald-900 dark:text-emerald-300">
-                          💧 {rec.careSummary}
+                        <p className="flex items-center gap-1.5 text-sm font-medium text-emerald-900">
+                          <Droplets className="h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
+                          <span>{rec.careSummary}</span>
                         </p>
                       </div>
 
@@ -625,8 +655,8 @@ export const LearnTab: React.FC<LearnTabProps> = ({
                         aria-label={isSaved ? dict.learn.savedPlanBtn : dict.learn.savePlanBtn}
                         className={`min-h-[46px] w-full rounded-2xl px-4 py-2 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                           isSaved
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200"
-                            : "border border-emerald-300 bg-white text-emerald-900 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-white/10 dark:text-emerald-100 dark:hover:bg-white/20"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "border border-emerald-300 bg-white text-emerald-900 hover:bg-emerald-100"
                         }`}
                       >
                         {isSaved ? dict.learn.savedPlanBtn : dict.learn.savePlanBtn}

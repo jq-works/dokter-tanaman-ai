@@ -24,16 +24,6 @@
         try {
           var raw = localStorage.getItem("dokter-tanaman-settings");
           var parsed = raw ? JSON.parse(raw) : null;
-          var theme = parsed && (parsed.theme === "light" || parsed.theme === "dark" || parsed.theme === "system")
-            ? parsed.theme
-            : "system";
-          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var isDark = theme === "dark" || (theme === "system" && prefersDark);
-          if (isDark) {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
           var lang = parsed && (parsed.language === "en" || parsed.language === "jv" || parsed.language === "id")
             ? parsed.language
             : "id";
@@ -42,7 +32,7 @@
       })();
     </script>
   </head>
-  <body class="bg-[#F3F7F4] text-slate-900 dark:bg-[#0f1412] dark:text-[#e8efe9] antialiased selection:bg-emerald-200 selection:text-emerald-950">
+  <body class="bg-[#F4F7F5] text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-950">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

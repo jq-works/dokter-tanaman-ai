@@ -1,19 +1,19 @@
 import { getTranslations } from "../i18n/translations";
-import type { AppLanguage, WeatherData } from "../types/plant";
+import type { AppLanguage, WeatherData, WeatherIconKey } from "../types/plant";
 import { saveWeatherCache } from "../utils/appStorage";
 
 export function getWeatherIconAndLabel(
   code: number,
   lang: AppLanguage = "id"
-): { icon: string; label: string } {
+): { iconKey: WeatherIconKey; label: string } {
   const codes = getTranslations(lang).weather.codes;
-  if (code === 0) return { icon: "☀️", label: codes.clear };
-  if (code >= 1 && code <= 3) return { icon: "⛅", label: codes.cloudy };
-  if (code === 45 || code === 48) return { icon: "🌫️", label: codes.fog };
-  if (code >= 51 && code <= 67) return { icon: "🌧️", label: codes.rain };
-  if (code >= 80 && code <= 82) return { icon: "🌦️", label: codes.lightRain };
-  if (code >= 95) return { icon: "⛈️", label: codes.thunder };
-  return { icon: "🌤️", label: codes.partlyCloudy };
+  if (code === 0) return { iconKey: "sun", label: codes.clear };
+  if (code >= 1 && code <= 3) return { iconKey: "cloud", label: codes.cloudy };
+  if (code === 45 || code === 48) return { iconKey: "cloud-fog", label: codes.fog };
+  if (code >= 51 && code <= 67) return { iconKey: "cloud-rain", label: codes.rain };
+  if (code >= 80 && code <= 82) return { iconKey: "cloud-drizzle", label: codes.lightRain };
+  if (code >= 95) return { iconKey: "cloud-lightning", label: codes.thunder };
+  return { iconKey: "cloud-sun", label: codes.partlyCloudy };
 }
 
 export async function fetchWeatherByCoords(

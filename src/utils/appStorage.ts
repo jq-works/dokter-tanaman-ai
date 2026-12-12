@@ -28,7 +28,6 @@ const WEATHER_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 export const DEFAULT_SETTINGS: AppSettings = {
   language: "id",
-  theme: "system",
   speechSpeed: "normal",
   reminderTime: "07:00",
 };

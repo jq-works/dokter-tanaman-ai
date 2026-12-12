@@ -79,22 +79,22 @@ export const AnalyzingScreen: React.FC<AnalyzingScreenProps> = ({
       </div>
 
       {/* Cycling analysis status text + smooth progress bar */}
-      <div className="w-full rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-emerald-950/5 space-y-4 dark:bg-[#18201c] dark:ring-white/10">
+      <div className="w-full rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-emerald-950/8 space-y-4">
         <div>
           <p
             aria-live="polite"
             data-testid="analyzing-status-text"
-            className="text-xl font-bold text-emerald-800 transition-opacity duration-200 dark:text-emerald-300"
+            className="text-xl font-bold text-emerald-800 transition-opacity duration-200"
           >
             {activeMessage}
           </p>
-          <p className="mt-1.5 text-base text-slate-600 dark:text-slate-300">
+          <p className="mt-1.5 text-base text-slate-600">
             {dict.analyzing.subtext}
           </p>
         </div>
 
         <div
-          className="h-3 w-full overflow-hidden rounded-full bg-emerald-100 dark:bg-emerald-950"
+          className="h-3 w-full overflow-hidden rounded-full bg-emerald-100"
           role="progressbar"
           aria-valuenow={progressPercent}
           aria-valuemin={0}
@@ -102,7 +102,7 @@ export const AnalyzingScreen: React.FC<AnalyzingScreenProps> = ({
           data-testid="analyzing-progress-bar"
         >
           <div
-            className="h-full rounded-full bg-emerald-600 transition-[width] duration-200 ease-out dark:bg-emerald-500"
+            className="h-full rounded-full bg-emerald-600 transition-[width] duration-200 ease-out"
             style={{ width: `${progressPercent}%` }}
           />
         </div>

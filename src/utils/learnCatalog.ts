@@ -5,7 +5,6 @@ export interface CommonProblemDef {
   id: string;
   title: string;
   subtitle?: string;
-  emoji: string;
 }
 
 export function getCommonProblems(lang: AppLanguage = "id"): CommonProblemDef[] {

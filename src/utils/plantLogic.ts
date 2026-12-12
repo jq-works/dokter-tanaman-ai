@@ -131,7 +131,7 @@ export function buildSpeechSegments(
   }
 
   const isHealthy = diagnosis.status === "sehat";
-  const statusText = dict.result.statusLabels[diagnosis.status].replace(/👍/g, "").trim();
+  const statusText = dict.result.statusLabels[diagnosis.status].trim();
 
   const segments: SpeechSectionSegment[] = [];
   const introParts = [
@@ -156,8 +156,8 @@ export function buildSpeechSegments(
       .map((step, index) => `${index + 1}: ${step}`)
       .join(" ");
     const heading = isHealthy
-      ? dict.result.stepsTitleHealthy.replace(/🌿/g, "").trim()
-      : dict.result.stepsTitleProblem.replace(/✅/g, "").trim();
+      ? dict.result.stepsTitleHealthy.trim()
+      : dict.result.stepsTitleProblem.trim();
     segments.push({
       sectionId: "steps",
       text: `${heading}: ${stepsNarration}`,
@@ -224,7 +224,7 @@ export function buildShareText(
     .join("\n");
 
   const lines = [
-    `${dict.brandName} 🌱`,
+    dict.brandName,
     `${diagnosis.plantName}${diagnosis.latinName ? ` (${diagnosis.latinName})` : ""}`,
     `Status: ${statusText}`,
     diagnosis.status !== "sehat" && diagnosis.problem ? `${diagnosis.problem}` : "",

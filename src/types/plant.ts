@@ -1,7 +1,14 @@
 export type PlantStatus = "sehat" | "perhatian" | "darurat";
 export type ProgressStatus = "membaik" | "sama" | "memburuk" | "pertama";
 export type AppLanguage = "id" | "en" | "jv";
-export type ThemeMode = "system" | "light" | "dark";
+export type WeatherIconKey =
+  | "sun"
+  | "cloud-sun"
+  | "cloud"
+  | "cloud-fog"
+  | "cloud-rain"
+  | "cloud-drizzle"
+  | "cloud-lightning";
 
 export interface PlantDiagnosis {
   isPlant: boolean;
@@ -90,7 +97,6 @@ export type SpeechSpeedOption = "slow" | "normal";
 
 export interface AppSettings {
   language: AppLanguage;
-  theme: ThemeMode;
   speechSpeed: SpeechSpeedOption;
   reminderTime: string; // "HH:mm", default "07:00"
 }

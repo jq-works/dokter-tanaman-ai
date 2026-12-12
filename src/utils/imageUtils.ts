@@ -176,9 +176,22 @@ export async function generateShareCardPng(params: {
   drawRoundedRect(ctx, 56, 32, 64, 64, 18);
   ctx.fillStyle = "#FFFFFF";
   ctx.fill();
-  ctx.fillStyle = "#059669";
-  ctx.font = "bold 36px sans-serif";
-  ctx.fillText("🌿", 70, 77);
+  // Vector leaf mark inside badge
+  ctx.save();
+  ctx.strokeStyle = "#059669";
+  ctx.lineWidth = 4.2;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(74, 80);
+  ctx.quadraticCurveTo(74, 52, 102, 48);
+  ctx.quadraticCurveTo(100, 74, 74, 80);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(74, 80);
+  ctx.lineTo(93, 60);
+  ctx.stroke();
+  ctx.restore();
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "800 38px 'Plus Jakarta Sans', sans-serif";
