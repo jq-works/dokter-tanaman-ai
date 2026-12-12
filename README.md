@@ -2,7 +2,7 @@
 
 Foto tanamanmu, tahu masalahnya dalam 10 detik.
 
-**Live app:** https://GANTI-DENGAN-LINK.run.app
+**Live app:** https://dokter-tanaman.ai.studio/
 **Video demo:** GANTI-DENGAN-LINK-VIDEO
 
 ## Masalah
