@@ -1,0 +1,6 @@
+{
+  "name": "Dokter Tanaman",
+  "description": "Foto tanamanmu, tahu masalahnya dan langkah perawatan hari ini dalam 10 detik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
